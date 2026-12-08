@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Tests
+        run: uv run --with pytest --with pyyaml pytest -q
+      - name: Shellcheck
+        run: shellcheck scripts/*.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the Claude Code marketplace and plugin
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate plugins/appknox

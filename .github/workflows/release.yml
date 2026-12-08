@@ -1,0 +1,38 @@
+name: Release
+
+# On a v<version> tag (pushed by scripts/release.sh): test, build the client
+# archive the hosted server pins, and publish the GitHub Release with it.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check the tag matches VERSION
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          EXPECTED="v$(tr -d '[:space:]' < VERSION)"
+          if [ "$TAG" != "$EXPECTED" ]; then
+            echo "::error::Tag $TAG doesn't match VERSION ($EXPECTED)."
+            exit 1
+          fi
+      - name: Tests
+        run: uv run --with pytest --with pyyaml pytest -q
+      - name: Build the client archive
+        run: ./scripts/build_bundle.sh
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/* --title "$TAG" --generate-notes \
+            --notes "Client archive SHA-256: $(cut -d' ' -f1 dist/*.sha256)"

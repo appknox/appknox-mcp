@@ -1,0 +1,14 @@
+{
+  "name": "appknox",
+  "description": "Appknox KnoxIQ for Claude Code: slash commands, fixer agent and workflow skill for the hosted Appknox MCP server.",
+  "owner": {
+    "name": "Appknox"
+  },
+  "plugins": [
+    {
+      "name": "appknox",
+      "source": "./plugins/appknox",
+      "description": "Appknox KnoxIQ fix-and-verify: fetch the vulnerabilities Appknox found in your app, fix them in your repo, verify with the finding's PoC, and re-scan."
+    }
+  ]
+}

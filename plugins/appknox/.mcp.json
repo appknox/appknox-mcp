@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "appknox": {
+      "type": "http",
+      "url": "https://mcp.appknox.com/mcp"
+    }
+  }
+}

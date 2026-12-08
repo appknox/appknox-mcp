@@ -1,0 +1,11 @@
+{
+  "name": "appknox",
+  "version": "1.1.0",
+  "description": "Fix and verify mobile app vulnerabilities found by Appknox KnoxIQ.",
+  "mcpServers": {
+    "appknox": {
+      "httpUrl": "https://mcp.appknox.com/mcp"
+    }
+  },
+  "contextFileName": "skills/appknox-knoxiq/SKILL.md"
+}

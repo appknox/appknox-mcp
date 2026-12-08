@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.appknox/appknox-mcp",
+  "title": "Appknox KnoxIQ",
+  "description": "Fix and verify mobile app vulnerabilities found by Appknox KnoxIQ, from your coding agent.",
+  "repository": {
+    "url": "https://github.com/appknox/appknox-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.appknox.com",
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.appknox.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Bearer <Access Key ID>:<Secret> to sign in as an Appknox service account; omit it to sign in with your Appknox account (OAuth).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

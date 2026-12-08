@@ -1,0 +1,25 @@
+{
+  "name": "appknox",
+  "displayName": "Appknox KnoxIQ",
+  "version": "1.1.0",
+  "description": "Appknox KnoxIQ fix-and-verify for Claude Code: the hosted appknox MCP server, slash commands, a fixer agent and the workflow skill — fetch the vulnerabilities Appknox found in your app, fix them in your repo, verify with the finding's PoC, and re-scan.",
+  "author": {
+    "name": "Appknox",
+    "url": "https://www.appknox.com"
+  },
+  "homepage": "https://github.com/appknox/appknox-mcp",
+  "repository": "https://github.com/appknox/appknox-mcp",
+  "documentationUrl": "https://github.com/appknox/appknox-mcp#readme",
+  "supportUrl": "https://github.com/appknox/appknox-mcp/issues",
+  "privacyPolicyUrl": "https://www.appknox.com/privacy-policy",
+  "license": "AGPL-3.0",
+  "keywords": [
+    "security",
+    "mobile",
+    "vulnerabilities",
+    "appknox",
+    "knoxiq",
+    "android",
+    "ios"
+  ]
+}
