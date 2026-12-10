@@ -50,6 +50,9 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
 
 if ($Client -eq "claude" -and (Get-Command claude -ErrorAction SilentlyContinue)) {
     Write-Step "Removing the appknox plugin (slash commands + fixer agent)"
+    claude plugin uninstall appknox@mcp -y 2>&1 | Out-Null
+    claude plugin marketplace remove mcp 2>&1 | Out-Null
+    # Installs before 1.2.0 (marketplace "appknox").
     claude plugin uninstall appknox@appknox -y 2>&1 | Out-Null
     claude plugin marketplace remove appknox 2>&1 | Out-Null
     Write-Info "OK Plugin and marketplace entry removed (user scope)"

@@ -58,7 +58,7 @@ def test_every_manifest_names_the_hosted_server() -> None:
 
 def test_marketplace_points_at_the_plugin() -> None:
     marketplace = _json(".claude-plugin/marketplace.json")
-    assert marketplace["name"] == "appknox"
+    assert marketplace["name"] == "mcp"
     (entry,) = marketplace["plugins"]
     assert entry["name"] == _json("plugins/appknox/.claude-plugin/plugin.json")["name"]
     assert (ROOT / entry["source"] / ".claude-plugin" / "plugin.json").is_file()

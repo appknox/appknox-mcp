@@ -192,8 +192,11 @@ install_claude() {
   if [ -n "${APPKNOX_ACCESS_TOKEN:-}" ]; then
     run_configure --client claude --remote "$URL" --cwd "$PWD"
   fi
+  # Before 1.2.0 the marketplace was named "appknox" (appknox@appknox).
+  claude plugin uninstall appknox@appknox -y >/dev/null 2>&1 || true
+  claude plugin marketplace remove appknox >/dev/null 2>&1 || true
   claude plugin marketplace add "$MARKETPLACE" --scope user >/dev/null
-  claude plugin install appknox@appknox --scope user >/dev/null
+  claude plugin install appknox@mcp --scope user >/dev/null
   info "✓ Installed the appknox plugin (server, slash commands, fixer agent, skill)"
   [ -n "${APPKNOX_ACCESS_TOKEN:-}" ] || info "→ Then in Claude Code: /mcp → appknox → Authenticate."
 }

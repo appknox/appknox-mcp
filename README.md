@@ -31,7 +31,7 @@ Setup page with copy-paste commands for every agent:
 ```bash
 # the server, slash commands, fixer agent and workflow skill
 claude plugin marketplace add appknox/appknox-mcp
-claude plugin install appknox@appknox
+claude plugin install appknox@mcp
 # then /mcp → appknox → Authenticate
 
 # service account instead: also add the server with its key (no browser)
@@ -180,7 +180,7 @@ The server is hosted, so it is always current. Update the local plugin and
 skill with:
 
 ```bash
-claude plugin marketplace update appknox && claude plugin update appknox@appknox   # then restart
+claude plugin marketplace update mcp && claude plugin update appknox@mcp   # then restart
 npx skills update appknox-knoxiq             # add -g if installed with -g
 ```
 
@@ -190,7 +190,7 @@ Delete the `appknox` entry from the agent's MCP config (Claude Code:
 `claude mcp remove appknox --scope user`), then:
 
 ```bash
-claude plugin uninstall appknox@appknox      # Claude Code plugin (and its server)
+claude plugin uninstall appknox@mcp      # Claude Code plugin (and its server)
 npx skills remove appknox-knoxiq             # the skill
 ```
 

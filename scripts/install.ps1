@@ -170,9 +170,12 @@ function Install-Claude {
     if ($env:APPKNOX_ACCESS_TOKEN) {
         Invoke-Configure @("--client", "claude", "--remote", $Url, "--cwd", "$PWD")
     }
+    # Before 1.2.0 the marketplace was named "appknox" (appknox@appknox).
+    claude plugin uninstall appknox@appknox -y 2>&1 | Out-Null
+    claude plugin marketplace remove appknox 2>&1 | Out-Null
     claude plugin marketplace add $Marketplace --scope user | Out-Null
     if ($LASTEXITCODE -ne 0) { Die "claude plugin marketplace add failed." }
-    claude plugin install appknox@appknox --scope user | Out-Null
+    claude plugin install appknox@mcp --scope user | Out-Null
     if ($LASTEXITCODE -ne 0) { Die "claude plugin install failed." }
     Write-Info "+ Installed the appknox plugin (server, slash commands, fixer agent, skill)"
     if (-not $env:APPKNOX_ACCESS_TOKEN) { Write-Info "-> Then in Claude Code: /mcp -> appknox -> Authenticate." }

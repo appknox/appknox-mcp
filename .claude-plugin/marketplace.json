@@ -1,5 +1,5 @@
 {
-  "name": "appknox",
+  "name": "mcp",
   "description": "Appknox KnoxIQ for Claude Code: slash commands, fixer agent and workflow skill for the hosted Appknox MCP server.",
   "owner": {
     "name": "Appknox"

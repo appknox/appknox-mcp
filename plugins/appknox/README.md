@@ -9,7 +9,7 @@ re-scan.
 
 ```bash
 claude plugin marketplace add appknox/appknox-mcp
-claude plugin install appknox@appknox
+claude plugin install appknox@mcp
 ```
 
 Restart Claude Code, then `/mcp` → `appknox` → **Authenticate** once (Appknox
@@ -25,8 +25,8 @@ claude mcp add --scope user --transport http appknox https://mcp.appknox.com/mcp
   --header "Authorization: Bearer <Access Key ID>:<Secret>"
 ```
 
-**Update:** `claude plugin marketplace update appknox && claude plugin update
-appknox@appknox`, then restart.
+**Update:** `claude plugin marketplace update mcp && claude plugin update
+appknox@mcp`, then restart.
 
 ## What it adds
 

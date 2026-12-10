@@ -38,6 +38,9 @@ fi
 
 if [ "$CLIENT" = "claude" ] && command -v claude >/dev/null 2>&1; then
   step "Removing the appknox plugin (slash commands, fixer agent, skill)"
+  claude plugin uninstall appknox@mcp -y >/dev/null 2>&1 || true
+  claude plugin marketplace remove mcp >/dev/null 2>&1 || true
+  # Installs before 1.2.0 (marketplace "appknox").
   claude plugin uninstall appknox@appknox -y >/dev/null 2>&1 || true
   claude plugin marketplace remove appknox >/dev/null 2>&1 || true
   info "✓ Plugin and marketplace entry removed (user scope)"

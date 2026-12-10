@@ -178,11 +178,11 @@ skill, or as slash commands in Claude Code.
 
 ```bash
 claude plugin marketplace add appknox/appknox-mcp
-claude plugin install appknox@appknox
+claude plugin install appknox@mcp
 ```
 
 (In a session: `/plugin marketplace add <same URL>`, then
-`/plugin install appknox@appknox`.)
+`/plugin install appknox@mcp`.)
 
 **3b. Any other agent: the skill** ([Agent Skills](https://agentskills.io)
 format, installed by the [`skills`](https://skills.sh) CLI into Cursor, Codex,
@@ -223,7 +223,7 @@ The server is hosted, so it is always current. The plugin and the skill are
 copies on your machine; update them with:
 
 ```bash
-claude plugin marketplace update appknox && claude plugin update appknox@appknox   # Claude Code plugin, then restart
+claude plugin marketplace update mcp && claude plugin update appknox@mcp   # Claude Code plugin, then restart
 npx skills update appknox-knoxiq                                                     # the skill (add -g if installed with -g)
 ```
 
@@ -237,7 +237,7 @@ entry from the client's config (Claude Code: `claude mcp remove appknox --scope
 user`), then:
 
 ```bash
-claude plugin uninstall appknox@appknox && claude plugin marketplace remove appknox   # Claude Code plugin
+claude plugin uninstall appknox@mcp && claude plugin marketplace remove mcp   # Claude Code plugin
 npx skills remove appknox-knoxiq                                                     # the skill
 ```
 
