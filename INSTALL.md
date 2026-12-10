@@ -200,7 +200,8 @@ Clients that show MCP prompts as slash commands also get the server's
 
 1. Restart the agent (or its session) so it loads the server.
 2. **Appknox account:** sign in once.
-   - Claude Code: `/mcp` → `appknox` → **Authenticate**.
+   - Claude Code: `/mcp` → `plugin:appknox:mcp` (the plugin) or `appknox` →
+     **Authenticate**.
    - Codex: `codex mcp login appknox`. Gemini CLI: `/mcp auth appknox`.
    - Cursor / VS Code / Windsurf / Copilot: the server shows a sign-in or
      "Needs authentication" action in its MCP panel.
@@ -208,10 +209,10 @@ Clients that show MCP prompts as slash commands also get the server's
    The browser opens the Appknox login, then a consent page listing what the
    agent may do; approve it and the agent finishes on its own.
    **Service account:** nothing to do; `/mcp` shows `appknox` as connected.
-   (Claude Code lists the plugin's copy as `plugin:appknox:appknox` when no
+   (Claude Code lists the plugin's copy as `plugin:appknox:mcp` when no
    key was added.)
-3. Check: `/mcp` (Claude Code, Codex, Copilot CLI) lists `appknox` with its
-   tools, or ask the agent to *"list the Appknox tools"*.
+3. Check: `/mcp` (Claude Code, Codex, Copilot CLI) lists `appknox` (Claude
+   Code plugin: `plugin:appknox:mcp`) with its tools, or ask the agent to *"list the Appknox tools"*.
 
 A rejected service-account key gives an immediate `401 … service-account key
 was rejected` (wrong key, inactive or expired account, or missing scopes), not

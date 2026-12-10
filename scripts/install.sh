@@ -198,7 +198,7 @@ install_claude() {
   claude plugin marketplace add "$MARKETPLACE" --scope user >/dev/null
   claude plugin install appknox@mcp --scope user >/dev/null
   info "✓ Installed the appknox plugin (server, slash commands, fixer agent, skill)"
-  [ -n "${APPKNOX_ACCESS_TOKEN:-}" ] || info "→ Then in Claude Code: /mcp → appknox → Authenticate."
+  [ -n "${APPKNOX_ACCESS_TOKEN:-}" ] || info "→ Then in Claude Code: /mcp → plugin:appknox:mcp → Authenticate."
 }
 
 for CLIENT in "${SELECTED[@]}"; do

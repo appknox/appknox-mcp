@@ -12,7 +12,7 @@ claude plugin marketplace add appknox/appknox-mcp
 claude plugin install appknox@mcp
 ```
 
-Restart Claude Code, then `/mcp` → `appknox` → **Authenticate** once (Appknox
+Restart Claude Code, then `/mcp` → `plugin:appknox:mcp` → **Authenticate** once (Appknox
 login in the browser). Dedicated instances: add your instance's
 `https://<host>/mcp/plugin/marketplace.json` instead; the plugin it serves
 connects to that instance.

@@ -46,7 +46,7 @@ def test_skill_frontmatter() -> None:
 
 
 def test_every_manifest_names_the_hosted_server() -> None:
-    plugin_mcp = _json("plugins/appknox/.mcp.json")["mcpServers"]["appknox"]
+    plugin_mcp = _json("plugins/appknox/.mcp.json")["mcpServers"]["mcp"]
     assert plugin_mcp == {"type": "http", "url": URL}
     gemini = _json("gemini-extension.json")
     assert gemini["mcpServers"]["appknox"]["httpUrl"] == URL

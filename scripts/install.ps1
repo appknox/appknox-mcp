@@ -178,7 +178,7 @@ function Install-Claude {
     claude plugin install appknox@mcp --scope user | Out-Null
     if ($LASTEXITCODE -ne 0) { Die "claude plugin install failed." }
     Write-Info "+ Installed the appknox plugin (server, slash commands, fixer agent, skill)"
-    if (-not $env:APPKNOX_ACCESS_TOKEN) { Write-Info "-> Then in Claude Code: /mcp -> appknox -> Authenticate." }
+    if (-not $env:APPKNOX_ACCESS_TOKEN) { Write-Info "-> Then in Claude Code: /mcp -> plugin:appknox:mcp -> Authenticate." }
 }
 
 foreach ($client in $Selected) {

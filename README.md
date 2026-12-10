@@ -32,7 +32,7 @@ Setup page with copy-paste commands for every agent:
 # the server, slash commands, fixer agent and workflow skill
 claude plugin marketplace add appknox/appknox-mcp
 claude plugin install appknox@mcp
-# then /mcp → appknox → Authenticate
+# then /mcp → plugin:appknox:mcp → Authenticate
 
 # service account instead: also add the server with its key (no browser)
 claude mcp add --scope user --transport http appknox https://mcp.appknox.com/mcp \
@@ -70,8 +70,8 @@ offers to install the workflow skill for the agents other than Claude Code.
 
 Restart the agent, then:
 
-- **Appknox account:** sign in once — Claude Code `/mcp` → `appknox` →
-  **Authenticate**; Codex `codex mcp login appknox`; Gemini CLI
+- **Appknox account:** sign in once — Claude Code `/mcp` → `plugin:appknox:mcp`
+  (the plugin) or `appknox` → **Authenticate**; Codex `codex mcp login appknox`; Gemini CLI
   `/mcp auth appknox`; Cursor, VS Code, Windsurf and Copilot show a sign-in
   action on the server in their MCP panel.
 - **Service account:** nothing to do; the server shows as connected.
